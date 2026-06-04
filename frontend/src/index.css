@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --color-brand-50: #f5f7ff;
+  --color-brand-100: #ebf0ff;
+  --color-brand-200: #d6e0ff;
+  --color-brand-300: #b3c7ff;
+  --color-brand-400: #80a3ff;
+  --color-brand-500: #4d7cff;
+  --color-brand-600: #1a56ff;
+  --color-brand-700: #003be6;
+  --color-brand-800: #002eb3;
+  --color-brand-900: #002080;
+
+  --color-health-50: #f0fdf4;
+  --color-health-100: #dcfce7;
+  --color-health-200: #bbf7d0;
+  --color-health-300: #86efac;
+  --color-health-400: #4ade80;
+  --color-health-500: #22c55e;
+  --color-health-600: #16a34a;
+  --color-health-700: #15803d;
+  --color-health-800: #166534;
+  --color-health-900: #14532d;
+  --color-health-950: #052e16;
+
+  --color-dark-50: #f8fafc;
+  --color-dark-100: #f1f5f9;
+  --color-dark-200: #e2e8f0;
+  --color-dark-300: #cbd5e1;
+  --color-dark-400: #94a3b8;
+  --color-dark-500: #64748b;
+  --color-dark-600: #475569;
+  --color-dark-700: #334155;
+  --color-dark-800: #1e293b;
+  --color-dark-900: #0f172a;
+  --color-dark-950: #030712;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  transition-property: color, background-color;
+  transition-duration: 300ms;
+  font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+}
+
+body.dark {
+  background-color: #030712;
+  color: #f8fafc;
+}
+
+/* Premium Custom Components using Tailwind v4 @utility rules */
+@utility glass-card {
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(100, 116, 139, 0.15);
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-card {
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35);
+}
+
+@utility glow-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-card:hover {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+@utility glass-btn {
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease-in-out;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.dark .glass-btn {
+  background-color: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  color: #e2e8f0;
+}
+
+.glass-btn:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.dark .glass-btn:hover {
+  background-color: rgba(30, 41, 59, 0.6);
+}
+
+@utility glass-btn-active {
+  background-color: #4d7cff;
+  border-color: #80a3ff;
+  color: #ffffff;
+  box-shadow: 0 4px 10px -2px rgba(77, 124, 255, 0.4);
+}
+
+.dark .glass-btn-active {
+  background-color: #1a56ff;
+  border-color: #4d7cff;
+  color: #ffffff;
+}
+
+/* Custom CSS scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-track {
+  background-color: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* High Contrast Mode rules - overriding all styles for absolute clarity */
+.high-contrast-mode {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.high-contrast-mode * {
+  border-color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+.high-contrast-mode .glass-card {
+  background-color: #000000 !important;
+  border: 3px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+.high-contrast-mode text,
+.high-contrast-mode h1,
+.high-contrast-mode h2,
+.high-contrast-mode h3,
+.high-contrast-mode h4,
+.high-contrast-mode p,
+.high-contrast-mode span,
+.high-contrast-mode li,
+.high-contrast-mode div {
+  color: #ffffff !important;
+}
+
+.high-contrast-mode button,
+.high-contrast-mode .glass-btn {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  font-weight: 800 !important;
+}
+
+.high-contrast-mode button:hover,
+.high-contrast-mode .glass-btn:hover {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+.high-contrast-mode input,
+.high-contrast-mode textarea,
+.high-contrast-mode select {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Text pulse animation for buzzer indicator */
+@keyframes ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.buzzer-alert {
+  animation: ring-pulse 1.2s infinite;
+}
